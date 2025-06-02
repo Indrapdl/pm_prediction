@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Air Quality Prediction</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f5f5f5; }
+        .container { background: white; padding: 20px; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .section { margin-bottom: 20px; }
+        .section h3 { color: #333; }
+        input[type=range] { width: 100%; }
+        .result { background: #e9f5ff; padding: 10px; border-left: 5px solid #2196F3; margin-top: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Predict PM2.5 & PM10</h2>
+    <form method="POST">
+        <div class="section">
+            <label for="aod">AOD: <span id="aod_val">0.42</span></label>
+            <input type="range" name="aod" min="0.0" max="2.0" step="0.01" value="0.42" oninput="aod_val.innerText=this.value">
+        </div>
+        <div class="section">
+            <label for="lst">LST: <span id="lst_val">24</span></label>
+            <input type="range" name="lst" min="8.0" max="41.0" step="0.1" value="24" oninput="lst_val.innerText=this.value">
+        </div>
+        <div class="section">
+            <label for="ndvi">NDVI: <span id="ndvi_val">0.31</span></label>
+            <input type="range" name="ndvi" min="0.1" max="0.71" step="0.01" value="0.31" oninput="ndvi_val.innerText=this.value">
+        </div>
+        <div class="section">
+            <label for="soil_moisture">Soil Moisture: <span id="sm_val">0.30</span></label>
+            <input type="range" name="soil_moisture" min="0.15" max="0.43" step="0.01" value="0.30" oninput="sm_val.innerText=this.value">
+        </div>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h3>PM2.5 Prediction</h3>
+        <p>Random Forest: {{ prediction.pm25.rf }}</p>
+        <p>Gradient Boosting: {{ prediction.pm25.gbr }}</p>
+        <p><strong>Average: {{ prediction.pm25.avg }}</strong></p>
+    </div>
+    <div class="result">
+        <h3>PM10 Prediction</h3>
+        <p>Random Forest: {{ prediction.pm10.rf }}</p>
+        <p>Gradient Boosting: {{ prediction.pm10.gbr }}</p>
+        <p><strong>Average: {{ prediction.pm10.avg }}</strong></p>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
